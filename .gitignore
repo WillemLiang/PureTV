@@ -1,0 +1,9 @@
+.DS_Store
+.AppleDouble
+.LSOverride
+Thumbs.db
+
+# 构建临时物，发布产物请走 releases/<版本>/
+.build/
+*.apk.tmp
+*.apks

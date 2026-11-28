@@ -1,0 +1,2 @@
+76f31d96b6ab1e6857fe77f3fb4d076487206dcab0e527d63e1503d766f54555  puretv-standard-arm64-v8a.apk
+f38c7bc2a19eaf3807fbf8ae2c049285c6d51468658f6a59abfecb366c899681  puretv-standard-armeabi-v7a.apk
