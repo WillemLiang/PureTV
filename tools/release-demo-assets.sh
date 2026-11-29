@@ -6,7 +6,7 @@ set -euo pipefail
 REPO="WillemLiang/PureTV"
 TAG="demo-assets"
 ASSET="pure-tv-demo-1080p.mp4"
-SRC="${1:-/Users/willem/Dev/AndriodTV/puretv-site/web/public/video/pure-tv-screen-capture-1080p.mp4}"
+SRC="${1:-assets/pure-tv-screen-capture-1080p-hero.mp4}"
 
 [ -f "$SRC" ] || { echo "找不到视频：$SRC"; exit 1; }
 

@@ -13,3 +13,6 @@ Thumbs.db
 # internal/release-checklist.md  发版检查清单
 # docs/ 只放对外的功能说明
 internal/
+
+# assets/ 只提交封面图，演示视频走附件/Release，不进仓库
+assets/*.mp4
