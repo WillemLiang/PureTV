@@ -7,3 +7,9 @@ Thumbs.db
 .build/
 *.apk.tmp
 *.apks
+
+# 只留在本地的开发/发版文档（不对外）：
+# internal/install-manual.md  人工安装手册（Agent 版见 agent/install.md）
+# internal/release-checklist.md  发版检查清单
+# docs/ 只放对外的功能说明
+internal/
