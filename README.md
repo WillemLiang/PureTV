@@ -13,8 +13,7 @@ Android TV 桌面（launcher）：干净的应用墙，加上自带的媒体库�
 | 包名 | `app.puretv.launcher` |
 | 最低系统 | Android 8.0（API 26） |
 | 目标 SDK | 34 |
-| 语言 | 英语 / 简体中文 / 俄语 / 乌克兰语 / 哈萨克语 |
-| 授权 | 7 天试用；¥29 一次性买断，一机一码，不承诺跨设备迁移 |
+| 语言 | 英语 / 简体中文 |
 
 本仓库只放**发布产物与安装物料**，不含源码。
 
@@ -55,12 +54,14 @@ Android TV 桌面（launcher）：干净的应用墙，加上自带的媒体库�
 
 ## 下载
 
-官网直链（始终指向最新版）：
+`https://puretv.online/download/latest/` 下的**文件名固定不变，永远指向最新版**：发版只换内容，不换地址。不要用版本号拼 URL。
 
 - arm64-v8a：https://puretv.online/download/latest/puretv-standard-arm64-v8a.apk
 - armeabi-v7a：https://puretv.online/download/latest/puretv-standard-armeabi-v7a.apk
 - universal：https://puretv.online/download/latest/puretv-standard.apk
-- 当前版本号：https://puretv.online/download/latest/version.txt（纯文本，如 `1.0.1`）
+- 当前版本号（纯文本，便于脚本判断要不要更新）：https://puretv.online/download/latest/version.txt
+
+本仓库的 `releases/<版本>/` 是归档副本，只用于核对某一版的 sha256；日常下载、脚本、Agent 一律走上面四条 latest 地址。
 
 ## 选哪个包
 
@@ -74,6 +75,8 @@ Android TV 桌面（launcher）：干净的应用墙，加上自带的媒体库�
 
 ## 校验
 
+下面两段里的版本号和哈希是 **1.0.1** 的示例值。实际以 `releases.json` 的 `latest` 条目（或 `releases/<版本>/SHA256SUMS.txt`）为准——latest 路径永远最新，版本号和哈希会随之变化。
+
 ```bash
 shasum -a 256 releases/v1.0.1/puretv-standard-arm64-v8a.apk
 # 76f31d96b6ab1e6857fe77f3fb4d076487206dcab0e527d63e1503d766f54555
@@ -81,6 +84,8 @@ shasum -a 256 releases/v1.0.1/puretv-standard-arm64-v8a.apk
 adb shell dumpsys package app.puretv.launcher | grep -E "versionName|versionCode"
 # versionName=1.0.1  versionCode=1
 ```
+
+装完想确认是不是最新：`curl -s https://puretv.online/download/latest/version.txt`，与设备上的 `versionName` 对比。
 
 ## 版本
 

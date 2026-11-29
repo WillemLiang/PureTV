@@ -181,16 +181,7 @@ adb -s "$ANDROID_SERIAL" shell getprop ro.product.cpu.abi
 
 ## 3. 自己选包（禁止问用户「装哪个」）
 
-版本清单是机读的，不要背 URL，也不要凭印象写文件名：
-
-```bash
-curl -fsSL https://raw.githubusercontent.com/WillemLiang/PureTV/main/releases.json
-```
-
-从 `releases[]` 里取最新一条，按第 2 步的 abi 找对应 `artifacts[]`，拿到 `url`、`sha256`、`size`。
-`universal` 那条没有入库文件，只用于兜底。
-
-拉不到 raw 时（网络问题）用官网直链兜底，并按下面的版本号确认：
+下载地址只有一组：`/download/latest/` 下**文件名固定不变、内容永远是最新版**。不要用版本号拼 URL，也不要去猜文件名。
 
 ```
 https://puretv.online/download/latest/puretv-standard-arm64-v8a.apk
@@ -198,6 +189,22 @@ https://puretv.online/download/latest/puretv-standard-armeabi-v7a.apk
 https://puretv.online/download/latest/puretv-standard.apk
 https://puretv.online/download/latest/version.txt
 ```
+
+第 2 步的 abi 决定文件名：`arm64` → `-arm64-v8a`；`armeabi` → `-armeabi-v7a`；装不上或不确定 → `universal`。
+
+版本号和 sha256 现取，不要背、不要凭印象：
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/WillemLiang/PureTV/main/releases.json
+```
+
+取 `latest` 字段那一版的 `artifacts[]`，按 abi 找 `sha256`；`url` 就是上面那四条 latest 地址（归档路径只用于核对，别拿它下载）。
+
+raw 拉不到时的兜底顺序：
+
+1. `curl -s https://puretv.online/download/latest/version.txt` 得到当前版本号
+2. `curl -fsSL https://raw.githubusercontent.com/WillemLiang/PureTV/main/releases/v<版本>/SHA256SUMS.txt` 取该版哈希
+3. 两条都失败就停下告诉用户「拿不到校验值」，不要跳过校验直接装
 
 ---
 
@@ -262,7 +269,7 @@ adb -s "$ANDROID_SERIAL" shell "dumpsys window | grep -E 'mCurrentFocus|mFocused
 
 判定标准：
 
-- 第一条要有 `versionName=1.0.1` 和 `versionCode=1`（或 releases.json 里的最新版本）
+- 第一条的 `versionName` 要等于 `https://puretv.online/download/latest/version.txt` 返回的值（latest 永远最新，不要拿写死的旧版本号当标准）
 - 第二条解析结果应为 `app.puretv.launcher/.MainActivity`（设成了桌面时）
 - 第三条里出现 `app.puretv.launcher` 说明它当前在前台
 

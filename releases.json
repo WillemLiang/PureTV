@@ -3,6 +3,7 @@
   "package": "app.puretv.launcher",
   "repo": "https://github.com/WillemLiang/PureTV",
   "site": "https://puretv.online",
+  "download_base": "https://puretv.online/download/latest/",
   "license": "proprietary",
   "latest": "1.0.1",
   "updated": "2026-11-28",
