@@ -29,7 +29,7 @@ Android TV 桌面（launcher）：干净的应用墙，加上自带的媒体库�
 | `agent/install.md` | 交给 Agent 的完整安装说明（自动找电视、判断架构、安装、验收） |
 | `agent/prompt.md` | 一句话复制的提示词，指向上面那份说明 |
 | `docs/features.md` | 功能说明书 |
-| `assets/` | README 用的封面与动图 |
+| `assets/` | README 用的封面图（演示视频托管在 `demo-assets` Release） |
 
 ## 交给 Agent（推荐）
 
