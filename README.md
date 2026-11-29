@@ -8,9 +8,7 @@ Android TV 桌面（launcher）：干净的应用墙，加上自带的媒体库�
   <a href="https://puretv.online"><img src="assets/hero.jpg" alt="Pure TV" width="880" height="495"></a>
 </p>
 
-<p align="center">
-  <video src="https://github.com/user-attachments/assets/84468147-9776-46cb-8366-32f598df1d28" controls muted></video>
-</p>
+https://github.com/user-attachments/assets/84468147-9776-46cb-8366-32f598df1d28
 
 | 项 | 值 |
 | --- | --- |
