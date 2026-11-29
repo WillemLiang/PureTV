@@ -61,38 +61,6 @@ https://github.com/user-attachments/assets/40e67590-ee61-4281-81a2-d733de8e1061
 
 本仓库的 `releases/<版本>/` 是归档副本，只用于核对某一版的 sha256；日常下载、脚本、Agent 一律走上面四条 latest 地址。
 
-## 选哪个包
-
-2019 年之后的主流电视与盒子（Sony BRAVIA、Shield、Chromecast with Google TV、小米电视等）都是 arm64，装 `arm64-v8a`。装错不会坏，只会报 `INSTALL_FAILED_NO_MATCHING_ABIS`，换另一个即可。拿不准就装 `universal`。用 Agent 装的话，这一步它自己判断。
-
-## 手动安装
-
-1. **adb（最稳）**——电视上开发者选项里开「USB 调试」，电脑 `adb connect <电视IP>:5555`，再 `adb install -r <apk>`。完整的分品牌开 ADB 路径、无线调试配对、报错处置都在官网的安装说明里（https://puretv.online/agent/install.md ），照着做即可（它本来也是写给 Agent 看的）。
-2. **U 盘**——APK 拷进 FAT32 U 盘，用电视自带的文件管理器打开安装。
-3. **第三方推送**——在电视上装一个能收文件的应用市场，从手机推过去。三条里最不稳，只在前两条不行时用。
-
-## 校验
-
-下面两段里的版本号和哈希是 **1.0.1（2026-11-29 同版本重新构建）** 的值。实际以官网的 `https://puretv.online/download/latest/manifest.json` 为准（本仓库的 `releases.json` / `releases/<版本>/SHA256SUMS.txt` 只作归档核对）——latest 路径永远最新，版本号和哈希会随之变化。
-
-```bash
-shasum -a 256 releases/v1.0.1/puretv-standard-arm64-v8a.apk
-# 6e5f3c362486282a153c04e74385f2f73d480de0a725411ec3fb04dc48e099ff
-
-adb shell dumpsys package app.puretv.launcher | grep -E "versionName|versionCode"
-# versionName=1.0.1  versionCode=1
-```
-
-装完想确认是不是最新：`curl -s https://puretv.online/download/latest/version.txt`，与设备上的 `versionName` 对比。
-
-## 版本
-
-| 版本 | 日期 | versionCode | ABI | 大小 | SHA-256（前 16 位） | 文件 |
-| --- | --- | --- | --- | --- | --- | --- |
-| 1.0.1 | 2026-11-28（11-29 重构） | 1 | arm64-v8a | 60.5 MiB | `6e5f3c362486282a` | `releases/v1.0.1/puretv-standard-arm64-v8a.apk` |
-| 1.0.1 | 2026-11-28（11-29 重构） | 1 | armeabi-v7a | 46.3 MiB | `6cd71f8dd903e5f9` | `releases/v1.0.1/puretv-standard-armeabi-v7a.apk` |
-
-`universal` 包（99.8 MiB）超过 GitHub 单文件 100 MB 上限，不入库，只走官网直链。
 
 ## 功能
 
