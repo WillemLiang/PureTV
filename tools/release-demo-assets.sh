@@ -30,13 +30,13 @@ if [ -z "$RID" ]; then
 fi
 
 EXIST=$(api "https://api.github.com/repos/$REPO/releases/$RID/assets" \
-  | python3 -c "import sys,json;print(next((a['id'] for a in json.load(sys.stdin) if a['name']=='$ASSET'),''))")
+  | python3 -c 'import sys,json;n=sys.argv[1];print(next((a["id"] for a in json.load(sys.stdin) if a["name"]==n),""))' "$ASSET")
 if [ -n "$EXIST" ]; then
-  echo "已存在同名资产，先删除（$EXIST）"
+  echo "已存在同名资产，先删除（${EXIST}）"
   api -X DELETE "https://api.github.com/repos/$REPO/releases/assets/$EXIST" >/dev/null
 fi
 
-echo "上传 $ASSET（$(du -h "$SRC" | cut -f1)）…"
+echo "上传 ${ASSET}（$(du -h "$SRC" | cut -f1)）…"
 curl -sS --max-time 300 -X POST \
   -H "Authorization: Bearer $TOKEN" \
   -H "Content-Type: video/mp4" \
