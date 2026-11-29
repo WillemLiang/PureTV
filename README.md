@@ -4,14 +4,7 @@ Android TV 桌面（launcher）：干净的应用墙，加上自带的媒体库�
 
 官网：https://puretv.online ｜ [演示视频](https://puretv.online/video/pure-tv-screen-capture-1080p.mp4) ｜ [功能说明](docs/features.md)
 
-
-<video src="https://puretv.online/video/pure-tv-screen-capture-1080p.mp4" poster="https://raw.githubusercontent.com/WillemLiang/PureTV/main/assets/hero.jpg" autoplay muted loop playsinline controls></video>
-
-
-
-<p align="center">
-  <video src="https://github.com/user-attachments/assets/84468147-9776-46cb-8366-32f598df1d28" poster="https://raw.githubusercontent.com/WillemLiang/PureTV/main/assets/hero.jpg" autoplay muted loop playsinline controls></video>
-</p>
+<video src="https://github.com/user-attachments/assets/84468147-9776-46cb-8366-32f598df1d28" poster="https://raw.githubusercontent.com/WillemLiang/PureTV/main/assets/hero.jpg" autoplay muted loop playsinline controls></video>
 
 | 项 | 值 |
 | --- | --- |
