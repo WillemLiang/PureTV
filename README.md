@@ -20,9 +20,9 @@ https://github.com/user-attachments/assets/40e67590-ee61-4281-81a2-d733de8e1061
 | 路径 | 用途 |
 | --- | --- |
 | `releases/v<版本>/` | 该版本的 APK、`SHA256SUMS.txt`、`notes.md` |
-| `releases.json` | 机器可读版本清单（给官网、脚本、Agent 读） |
+| `releases.json` | 机器可读版本清单（归档副本；官网与 Agent 现读 https://puretv.online/download/latest/manifest.json ） |
 | `CHANGELOG.md` | 版本记录 |
-| `agent/install.md` | 交给 Agent 的完整安装说明（自动找电视、判断架构、安装、验收） |
+| `agent/install.md` | 安装说明的指针文件；正文只在官网 https://puretv.online/agent/install.md |
 | `agent/prompt.md` | 一句话复制的提示词，指向上面那份说明 |
 | `docs/features.md` | 功能说明书 |
 | `assets/` | README 顶部封面图 |
@@ -36,7 +36,7 @@ https://github.com/user-attachments/assets/40e67590-ee61-4281-81a2-d733de8e1061
 
 电视和这台电脑在同一个局域网。我不知道电视的 IP，也不知道该装哪个包——请你自己用 adb 找到设备、读机型信息判断，不要问我这两个问题。
 
-安装说明：https://raw.githubusercontent.com/WillemLiang/PureTV/main/agent/install.md
+安装说明：https://puretv.online/agent/install.md
 
 要求：
 1. 先完整读完说明再动手，在我的电脑上亲自运行命令，不要只把步骤发给我。
@@ -67,13 +67,13 @@ https://github.com/user-attachments/assets/40e67590-ee61-4281-81a2-d733de8e1061
 
 ## 手动安装
 
-1. **adb（最稳）**——电视上开发者选项里开「USB 调试」，电脑 `adb connect <电视IP>:5555`，再 `adb install -r <apk>`。完整的分品牌开 ADB 路径、无线调试配对、报错处置都在 `agent/install.md` 里，照着做即可（它本来也是写给 Agent 看的）。
+1. **adb（最稳）**——电视上开发者选项里开「USB 调试」，电脑 `adb connect <电视IP>:5555`，再 `adb install -r <apk>`。完整的分品牌开 ADB 路径、无线调试配对、报错处置都在官网的安装说明里（https://puretv.online/agent/install.md ），照着做即可（它本来也是写给 Agent 看的）。
 2. **U 盘**——APK 拷进 FAT32 U 盘，用电视自带的文件管理器打开安装。
 3. **第三方推送**——在电视上装一个能收文件的应用市场，从手机推过去。三条里最不稳，只在前两条不行时用。
 
 ## 校验
 
-下面两段里的版本号和哈希是 **1.0.1** 的示例值。实际以 `releases.json` 的 `latest` 条目（或 `releases/<版本>/SHA256SUMS.txt`）为准——latest 路径永远最新，版本号和哈希会随之变化。
+下面两段里的版本号和哈希是 **1.0.1** 的示例值。实际以官网的 `https://puretv.online/download/latest/manifest.json` 为准（本仓库的 `releases.json` / `releases/<版本>/SHA256SUMS.txt` 只作归档核对）——latest 路径永远最新，版本号和哈希会随之变化。
 
 ```bash
 shasum -a 256 releases/v1.0.1/puretv-standard-arm64-v8a.apk

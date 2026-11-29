@@ -2,7 +2,7 @@
 
 电视和这台电脑在同一个局域网。我不知道电视的 IP，也不知道该装哪个包——请你自己用 adb 找到设备、读机型信息判断，不要问我这两个问题。
 
-安装说明：https://raw.githubusercontent.com/WillemLiang/PureTV/main/agent/install.md
+安装说明：https://puretv.online/agent/install.md
 
 要求：
 

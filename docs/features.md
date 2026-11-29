@@ -92,4 +92,4 @@
 - 不支持的：LG webOS、三星 Tizen、华为鸿蒙智慧屏（非 Android 系统）；Android 8.0 以下的老设备。
 - 部分机型（老乐视、荣耀智慧屏、部分老康佳）无法开启 ADB，只能 U 盘安装，Home 键接管能力受限。
 
-安装方式见 `agent/install.md`（交给 Agent 自动完成）或 README 的三条路径。
+安装方式见官网的安装说明 https://puretv.online/agent/install.md （交给 Agent 自动完成）或 README 的三条路径。
