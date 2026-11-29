@@ -73,11 +73,11 @@ https://github.com/user-attachments/assets/40e67590-ee61-4281-81a2-d733de8e1061
 
 ## 校验
 
-下面两段里的版本号和哈希是 **1.0.1** 的示例值。实际以官网的 `https://puretv.online/download/latest/manifest.json` 为准（本仓库的 `releases.json` / `releases/<版本>/SHA256SUMS.txt` 只作归档核对）——latest 路径永远最新，版本号和哈希会随之变化。
+下面两段里的版本号和哈希是 **1.0.1（2026-11-29 同版本重新构建）** 的值。实际以官网的 `https://puretv.online/download/latest/manifest.json` 为准（本仓库的 `releases.json` / `releases/<版本>/SHA256SUMS.txt` 只作归档核对）——latest 路径永远最新，版本号和哈希会随之变化。
 
 ```bash
 shasum -a 256 releases/v1.0.1/puretv-standard-arm64-v8a.apk
-# 76f31d96b6ab1e6857fe77f3fb4d076487206dcab0e527d63e1503d766f54555
+# 6e5f3c362486282a153c04e74385f2f73d480de0a725411ec3fb04dc48e099ff
 
 adb shell dumpsys package app.puretv.launcher | grep -E "versionName|versionCode"
 # versionName=1.0.1  versionCode=1
@@ -89,8 +89,8 @@ adb shell dumpsys package app.puretv.launcher | grep -E "versionName|versionCode
 
 | 版本 | 日期 | versionCode | ABI | 大小 | SHA-256（前 16 位） | 文件 |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1.0.1 | 2026-11-28 | 1 | arm64-v8a | 60.5 MiB | `76f31d96b6ab1e68` | `releases/v1.0.1/puretv-standard-arm64-v8a.apk` |
-| 1.0.1 | 2026-11-28 | 1 | armeabi-v7a | 46.3 MiB | `f38c7bc2a19eaf38` | `releases/v1.0.1/puretv-standard-armeabi-v7a.apk` |
+| 1.0.1 | 2026-11-28（11-29 重构） | 1 | arm64-v8a | 60.5 MiB | `6e5f3c362486282a` | `releases/v1.0.1/puretv-standard-arm64-v8a.apk` |
+| 1.0.1 | 2026-11-28（11-29 重构） | 1 | armeabi-v7a | 46.3 MiB | `6cd71f8dd903e5f9` | `releases/v1.0.1/puretv-standard-armeabi-v7a.apk` |
 
 `universal` 包（99.8 MiB）超过 GitHub 单文件 100 MB 上限，不入库，只走官网直链。
 

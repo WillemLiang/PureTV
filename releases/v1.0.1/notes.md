@@ -1,4 +1,4 @@
-# 1.0.1 — 2026-11-28
+# 1.0.1 — 2026-11-28（2026-11-29 同版本重新构建）
 
 versionCode `1` · 最低 Android 8.0（API 26）· targetSdk 34
 
@@ -6,12 +6,21 @@ versionCode `1` · 最低 Android 8.0（API 26）· targetSdk 34
 
 | 文件 | ABI | 大小 | SHA-256 |
 | --- | --- | --- | --- |
-| `puretv-standard-arm64-v8a.apk` | arm64-v8a | 63,414,514 B | `76f31d96b6ab1e6857fe77f3fb4d076487206dcab0e527d63e1503d766f54555` |
-| `puretv-standard-armeabi-v7a.apk` | armeabi-v7a | 48,596,598 B | `f38c7bc2a19eaf3807fbf8ae2c049285c6d51468658f6a59abfecb366c899681` |
-| `puretv-standard.apk` | universal | 104,663,117 B | `1e577cf19593659c9b21dcacf8a693b03086ab348039e464eced62dd1306f198` |
+| `puretv-standard-arm64-v8a.apk` | arm64-v8a | 63,420,022 B | `6e5f3c362486282a153c04e74385f2f73d480de0a725411ec3fb04dc48e099ff` |
+| `puretv-standard-armeabi-v7a.apk` | armeabi-v7a | 48,602,106 B | `6cd71f8dd903e5f96e27ab5cece46398035c6369119c0a0760a55c8cdc94344a` |
+| `puretv-standard.apk` | universal | 104,668,625 B | `df19a4f07eef70a003cb9d4b73bc01286813cfce0885a64f858b6bed07a623bf` |
 
 universal 未入库（超过 GitHub 100 MB 单文件上限），直链：
 https://puretv.online/download/latest/puretv-standard.apk
+
+## 更新（2026-11-29，版本号与 versionCode 不变）
+
+- 试用到期拦截：7 天试用结束后首页弹付费弹窗（¥29 · 一机一码 · 终身使用），按 BACK 关闭后按阶梯重提醒。
+- 重提醒阶梯：第 1 次关闭后 60 秒、第 2 次 5 分钟、第 3 次起 15 分钟；到期超过 15 天仍未付费则锁定 5 分钟一弹，不再爬升。
+- 到期前最后 24 小时顶部一条软提醒（可手动关闭，关闭后本次运行不再出现）。
+- 从未联网的设备也能判定到期：首次启动写入本地 `trialStart`，按 `trialStart + 7 天` 兜底。
+- 已购设备（本地有授权 token）不弹窗；播放中、熄屏、控制中心 / PIN / 系统设置面板打开时不弹。
+- 本次为同版本重新构建：`versionCode` 仍为 1，靠下载时间与 SHA-256 区分新旧包。
 
 ## 变更
 

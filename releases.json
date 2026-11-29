@@ -6,7 +6,7 @@
   "download_base": "https://puretv.online/download/latest/",
   "license": "proprietary",
   "latest": "1.0.1",
-  "updated": "2026-11-28",
+  "updated": "2026-11-29",
   "releases": [
     {
       "version": "1.0.1",
@@ -20,22 +20,22 @@
         {
           "abi": "arm64-v8a",
           "file": "releases/v1.0.1/puretv-standard-arm64-v8a.apk",
-          "size": 63414514,
-          "sha256": "76f31d96b6ab1e6857fe77f3fb4d076487206dcab0e527d63e1503d766f54555",
+          "size": 63420022,
+          "sha256": "6e5f3c362486282a153c04e74385f2f73d480de0a725411ec3fb04dc48e099ff",
           "url": "https://puretv.online/download/latest/puretv-standard-arm64-v8a.apk"
         },
         {
           "abi": "armeabi-v7a",
           "file": "releases/v1.0.1/puretv-standard-armeabi-v7a.apk",
-          "size": 48596598,
-          "sha256": "f38c7bc2a19eaf3807fbf8ae2c049285c6d51468658f6a59abfecb366c899681",
+          "size": 48602106,
+          "sha256": "6cd71f8dd903e5f96e27ab5cece46398035c6369119c0a0760a55c8cdc94344a",
           "url": "https://puretv.online/download/latest/puretv-standard-armeabi-v7a.apk"
         },
         {
           "abi": "universal",
           "file": null,
-          "size": 104663117,
-          "sha256": "1e577cf19593659c9b21dcacf8a693b03086ab348039e464eced62dd1306f198",
+          "size": 104668625,
+          "sha256": "df19a4f07eef70a003cb9d4b73bc01286813cfce0885a64f858b6bed07a623bf",
           "url": "https://puretv.online/download/latest/puretv-standard.apk",
           "note": "over 100 MB GitHub file limit, not committed"
         }
