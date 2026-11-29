@@ -4,7 +4,7 @@ Android TV 桌面（launcher）：干净的应用墙，加上自带的媒体库�
 
 官网：https://puretv.online ｜ [演示视频](https://puretv.online/video/pure-tv-screen-capture-1080p.mp4) ｜ [功能说明](docs/features.md)
 
-<video src="https://github.com/user-attachments/assets/84468147-9776-46cb-8366-32f598df1d28" poster="https://raw.githubusercontent.com/WillemLiang/PureTV/main/assets/hero.jpg" autoplay muted loop playsinline controls></video>
+https://github.com/user-attachments/assets/40e67590-ee61-4281-81a2-d733de8e1061
 
 | 项 | 值 |
 | --- | --- |
@@ -25,7 +25,7 @@ Android TV 桌面（launcher）：干净的应用墙，加上自带的媒体库�
 | `agent/install.md` | 交给 Agent 的完整安装说明（自动找电视、判断架构、安装、验收） |
 | `agent/prompt.md` | 一句话复制的提示词，指向上面那份说明 |
 | `docs/features.md` | 功能说明书 |
-| `assets/` | README 用的封面图（演示视频托管在 `demo-assets` Release） |
+| `assets/` | README 顶部封面图 |
 
 ## 交给 Agent（推荐）
 
